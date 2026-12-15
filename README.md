@@ -8,6 +8,8 @@ Draw a line across a mesh, measure its cross-section perimeter, and resize the l
 
 **Why ZLM?** Unlike whole-object scaling, ZLM adjusts a local cross-section with configurable falloff. No vertices, edges or faces are added or removed.
 
+[English interface reference](docs/INTERFACE_EN.md) — translations of the current Chinese controls.
+
 ### Quick start
 1. Download the add-on ZIP from Releases (not the source-code ZIP).
 2. In Blender 4.4+, use Edit → Preferences → Add-ons → Install from Disk.
