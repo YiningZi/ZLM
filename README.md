@@ -1,4 +1,18 @@
-# ZLM · 围径测量与局部调整
+# ZLM · Blender 截面围径测量与调整
+
+**画线测截面**，按目标周长局部调整网格，保留原有拓扑。已有闭合边环？用 [ZLoop](https://github.com/YiningZi/ZLoop) 直接选边测量。
+
+Draw a line across a mesh in Blender to measure and resize a cross-section without changing mesh connectivity. For an existing edge loop, use [ZLoop](https://github.com/YiningZi/ZLoop).
+
+**[下载插件 · Download ZIP](https://github.com/YiningZi/ZLM/releases/latest)** · [中文说明](#中文说明) · [English quick start](#english-quick-start) · [反馈 · Issues](https://github.com/YiningZi/ZLM/issues)
+
+![ZLM 功能演示：画线定位、66.01 mm 截面测量、62.00 mm 局部调整与平滑衰减 / Draw, measure and resize a cross-section](docs/images/function-banner.jpg)
+
+展示图采用实际测量与调整前后的模型：围径由 **66.01 mm** 调整为 **62.00 mm**，衰减半径为 **22 mm**。暖色是顶点位移的展示着色，用于说明局部影响范围。手指仅作示例；其他能够形成有效截面的网格物体也可使用。
+
+## 中文说明
+
+### ZLM · 围径测量与局部调整
 
 [![Build and test](https://github.com/YiningZi/ZLM/actions/workflows/ci.yml/badge.svg)](https://github.com/YiningZi/ZLM/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/YiningZi/ZLM)](https://github.com/YiningZi/ZLM/releases/latest)
@@ -7,10 +21,6 @@
 在 Blender 中画一条线，测量模型的截面围径，再通过目标周长和衰减参数调整局部尺寸。**只移动原有顶点，不增删顶点、边、面，不改变连接关系。**
 
 作者：**Yining Zi** · 当前版本：**1.11.1** · 最低 Blender：**4.4.0**
-
-![ZLM 功能演示：画线定位、66.01 mm 截面测量、62.00 mm 局部调整与平滑衰减](docs/images/function-banner.jpg)
-
-展示图采用实际测量与调整前后的模型：围径由 **66.01 mm** 调整为 **62.00 mm**，衰减半径为 **22 mm**。暖色是顶点位移的展示着色，用于说明局部影响范围。手指仅作示例；其他能够形成有效截面的网格物体也可使用。
 
 ## 下载和安装
 
@@ -28,6 +38,12 @@
 4. 在列表中选中目标，输入 **目标周长**，例如 `62 mm`。
 5. 设置 **衰减半径**、衰减类型，按需保留 **仅影响相连项** 和 **锁定截面法线**。
 6. 点击 **调整当前目标**，复核形状及更新后的围径；需要时用 `Ctrl+Z` 撤销。
+
+### 用圆柱体试一次
+
+1. 新建公制场景，单位比例设为 1。添加半径 1 m、高 2 m、顶点数为 32 的圆柱体，保持默认朝向和缩放。
+2. 进入编辑模式，在竖边上用 `Ctrl+R` 添加 10 条等距水平环切线，右键取消滑移。回到物体模式，切到前正交视图，点击 **新增测量目标**，沿圆柱正中水平画线，让线段中点落在表面。
+3. 预期周长约为 **6.273 m**，因为截面是正 32 边形。将 **目标周长** 设为 `6 m`，将 **衰减半径** 设为 `0.5 m`，点击 **调整当前目标**，复测并检查两端是否保持原状。
 
 ## 主要功能
 
@@ -76,3 +92,18 @@ Copyright © 2026 Yining Zi. **GPL-3.0-or-later**，见 [LICENSE](LICENSE)。
 允许按许可证修改与再分发；修改后请重新构建安装包和完整性清单。SHA-256 清单用于发现文件变化，不是数字签名，也不代表不可绕过的防篡改保护。
 
 逐版变化见 [版本说明索引](docs/version-notes/README.md)。历史测试仅适用于其注明的版本和环境。
+
+## English quick start
+
+1. [Open the latest release](https://github.com/YiningZi/ZLM/releases/latest) and download the asset named `ZLM-<version>.zip`. Skip GitHub’s source archives.
+2. In Blender 4.4 or later, open **Edit → Preferences → Add-ons → Install from Disk** from the menu, select the ZIP and enable ZLM. Restart Blender after an update. Press **N** in the 3D Viewport and open **ZLM**. The controls are in Chinese. See the [English control guide](docs/INTERFACE_EN.md).
+3. In Object Mode, select a mesh, click **新增测量目标** and draw across the surface. Keep the stroke midpoint on the mesh. Rotate the view to check which section was measured.
+4. Enter the target circumference (**目标周长**), set the falloff radius (**衰减半径**) and click **调整当前目标**. Measure again and inspect nearby geometry. Use **Ctrl+Z** to undo.
+
+### Try it on a cylinder
+
+Use metric units at unit scale 1. Add a vertical cylinder with 32 sides, radius 1 m and depth 2 m. In Edit Mode, add 10 evenly spaced horizontal loop cuts with **Ctrl+R**. Return to Object Mode and draw horizontally across the center in Front Orthographic view. The section falls between two loops.
+
+Expect **6.273 m** for the 32-sided perimeter. Try a target of **6 m** with a **0.5 m** falloff radius and check both ends after resizing. Connected falloff can reach nearby regions through shared geometry, including other fingers through the palm. Open sections include a straight closing segment in the measurement.
+
+[Report a problem](https://github.com/YiningZi/ZLM/issues) · [Contributing (中文)](CONTRIBUTING.md) · [GPL-3.0-or-later](LICENSE)
