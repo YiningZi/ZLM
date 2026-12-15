@@ -1,4 +1,26 @@
-# ZLM · 围径测量与局部调整
+# ZLM — Cross-section circumference measurement and local resizing for Blender
+
+Draw a line across a mesh, measure its cross-section perimeter, and resize the local region to a target circumference while preserving mesh connectivity. Designed for dense meshes, organic modeling, and dimensional fitting.
+
+[Download ZLM](https://github.com/YiningZi/ZLM/releases/latest) · [中文说明](#中文说明) · [Report an issue](https://github.com/YiningZi/ZLM/issues)
+
+![Cross-section measurement and local resizing](docs/images/function-banner.jpg)
+
+**Why ZLM?** Unlike whole-object scaling, ZLM adjusts a local cross-section with configurable falloff. No vertices, edges or faces are added or removed.
+
+### Quick start
+1. Download the add-on ZIP from Releases (not the source-code ZIP).
+2. In Blender 4.4+, use Edit → Preferences → Add-ons → Install from Disk.
+3. Select a mesh in Object Mode, press N, and open ZLM.
+4. Add a measurement target by drawing across the surface. Inspect the section, enter a target circumference and falloff radius, then apply the adjustment.
+
+The interface is currently documented in Chinese. Verify scene units, section orientation and falloff before using the result for fabrication. Connected falloff can still reach neighboring fingers through the palm. See the Chinese guide below for compatibility, limitations and validation details.
+
+Already have a closed edge loop selected in Edit Mode? Try [ZLoop](https://github.com/YiningZi/ZLoop).
+
+## 中文说明
+
+### ZLM · 围径测量与局部调整
 
 [![Build and test](https://github.com/YiningZi/ZLM/actions/workflows/ci.yml/badge.svg)](https://github.com/YiningZi/ZLM/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/YiningZi/ZLM)](https://github.com/YiningZi/ZLM/releases/latest)
