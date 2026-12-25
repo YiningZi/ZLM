@@ -1,7 +1,7 @@
 """Blender regression tests for picking and resizing one finger of a hand.
 
 Run in an isolated Blender process:
-    blender --background --factory-startup --python-exit-code 1 --python test_zlm_fingers.py
+    blender --background --factory-startup --python-exit-code 1 --python tests/test_zlm_fingers.py
 """
 
 import importlib.util
@@ -19,7 +19,7 @@ LARGE_ANCHOR = Vector((1.22, -0.70, 2.025))
 
 
 def load_addon():
-    source = Path(__file__).with_name("bflm_loop_measure.py")
+    source = Path(__file__).resolve().parents[1] / "bflm_loop_measure.py"
     spec = importlib.util.spec_from_file_location("zlm_finger_regression", source)
     addon = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(addon)

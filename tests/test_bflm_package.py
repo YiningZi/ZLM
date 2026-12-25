@@ -35,7 +35,7 @@ class RecordingLayout:
         pass
 
 
-package_root = Path(__file__).with_name("build") / "zlm"
+package_root = Path(__file__).resolve().parents[1] / "build" / "zlm"
 addon = load_module(package_root / "__init__.py", "zlm_package_test")
 with (package_root / "blender_manifest.toml").open("rb") as manifest_file:
     manifest = tomllib.load(manifest_file)

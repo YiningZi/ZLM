@@ -6,7 +6,8 @@ from types import SimpleNamespace
 import bpy
 from mathutils import Matrix, Vector
 
-spec = importlib.util.spec_from_file_location("zlm_stroke_test", Path(__file__).with_name("bflm_loop_measure.py"))
+source = Path(__file__).resolve().parents[1] / "bflm_loop_measure.py"
+spec = importlib.util.spec_from_file_location("zlm_stroke_test", source)
 addon = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(addon)
 original_ray = addon._screen_ray

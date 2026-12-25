@@ -14,6 +14,6 @@ if not (ROOT / 'build/zlm/integrity.json').is_file():
 for script in TESTS:
     print(f'Running {script}', flush=True)
     subprocess.run([args.blender, '--background', '--factory-startup',
-                    '--python-exit-code', '1', '--python', str(ROOT / script)],
+                    '--python-exit-code', '1', '--python', str(ROOT / "tests" / script)],
                    cwd=ROOT, check=True, timeout=300)
 print(f'All {len(TESTS)} Blender regression suites passed.', flush=True)

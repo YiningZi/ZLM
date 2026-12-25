@@ -5,7 +5,7 @@ from pathlib import Path
 
 import bpy
 
-source = Path(__file__).with_name("bflm_loop_measure.py")
+source = Path(__file__).resolve().parents[1] / "bflm_loop_measure.py"
 spec = importlib.util.spec_from_file_location("zlm_compatibility_test", source)
 addon = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(addon)

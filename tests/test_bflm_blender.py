@@ -7,7 +7,7 @@ from mathutils import Vector
 
 
 def load_addon():
-    path = Path(__file__).with_name("bflm_loop_measure.py")
+    path = Path(__file__).resolve().parents[1] / "bflm_loop_measure.py"
     spec = importlib.util.spec_from_file_location("bflm_loop_measure", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
