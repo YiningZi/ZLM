@@ -80,6 +80,7 @@ Draw a line across a mesh in Blender to measure and resize a cross-section witho
 
 - [版本更新记录](CHANGELOG.md)：从本地保留的最早版本 **1.10.0** 开始，只发布实际保留的版本。
 - [贡献与修改指南](CONTRIBUTING.md)：开发、测试、提交修改的方法。
+- [回归测试](tests/) 与 [开发工具](tools/)：测试脚本与构建工具分开存放。
 - [维护与发布流程](docs/MAINTENANCE.md)：版本号管理、CI 和 Release 发布。
 - [反馈问题](https://github.com/YiningZi/ZLM/issues/new/choose)：提供 Blender 版本、插件版本、复现步骤和报错。
 

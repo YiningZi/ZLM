@@ -12,7 +12,7 @@ manifest = metadata()
 version = manifest['version']
 if args.tag and args.tag != f'v{version}':
     raise SystemExit(f'Tag {args.tag!r} does not match source v{version}')
-for path in [ROOT / 'bflm_loop_measure.py', *ROOT.glob('test_*.py'), *(ROOT / 'tools').glob('*.py')]:
+for path in [ROOT / 'bflm_loop_measure.py', *(ROOT / 'tests').glob('test_*.py'), *(ROOT / 'tools').glob('*.py')]:
     compile(path.read_text(encoding='utf-8'), path.name, 'exec')
 changelog = (ROOT / 'CHANGELOG.md').read_text(encoding='utf-8')
 if not re.search(r'^## ' + re.escape(version) + r'\b', changelog, re.MULTILINE):

@@ -2,6 +2,17 @@
 
 主要源码为 `bflm_loop_measure.py`。使用 Python 3.11+ 构建，运行几何测试需要 Blender 4.4+，不需要安装第三方 Python 包。
 
+## 目录
+
+| 路径 | 用途 |
+| --- | --- |
+| `bflm_loop_measure.py` | 插件源码；构建时生成扩展的 `__init__.py` |
+| `blender_manifest.toml` | Blender 扩展元数据 |
+| `tests/` | 五组 Blender 回归，包含网格、兼容性与安装包检查 |
+| `tools/` | 构建、元数据检查和 Blender 测试入口 |
+| `docs/` | 使用指南、维护流程和历史版本说明 |
+| `.github/workflows/` | PR 验证与标签发布 |
+
 ## 开发流程
 
 ```sh
