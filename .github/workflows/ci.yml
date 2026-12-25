@@ -32,8 +32,7 @@ jobs:
       - name: Download pinned Blender 4.4.3
         working-directory: ${{ runner.temp }}
         run: |
-          curl --fail --location --retry 3 --output blender.tar.xz https://download.blender.org/release/Blender4.4/blender-4.4.3-linux-x64.tar.xz
-          echo '8d3be07d2bc412b502c6bfe3cfe3e22195a4164076867da987ce148d73c27946  blender.tar.xz' | sha256sum --check
+          bash "$GITHUB_WORKSPACE/tools/download_blender_linux.sh"
           tar -xf blender.tar.xz
           echo "${RUNNER_TEMP}/blender-4.4.3-linux-x64" >> "$GITHUB_PATH"
       - name: Run Blender regression suites
